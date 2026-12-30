@@ -1,7 +1,11 @@
-const CACHE_NAME = "qarta108-v6-cache";
+const CACHE_NAME = "qarta108-v8-cache";
 const ASSETS = [
+  "./",
   "./index.html",
+  "./styles.css",
+  "./app.js",
   "./manifest.json",
+  "./icons/logo.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"
@@ -29,10 +33,35 @@ self.addEventListener("activate", function(e){
 });
 
 self.addEventListener("fetch", function(e){
+  if(e.request.method !== "GET") return;
+  var url = new URL(e.request.url);
+  if(url.origin !== self.location.origin){
+    /* Cross-origin (e.g. fonts): cache-first fallback */
+    e.respondWith(
+      caches.match(e.request).then(function(cached){
+        return cached || fetch(e.request).then(function(res){
+          if(res && res.ok){
+            var clone = res.clone();
+            caches.open(CACHE_NAME).then(function(cache){ cache.put(e.request, clone); });
+          }
+          return res;
+        }).catch(function(){ return cached; });
+      })
+    );
+    return;
+  }
+
+  /* Same-origin: network-first so updates land immediately, offline falls back to cache */
   e.respondWith(
-    caches.match(e.request).then(function(cached){
-      return cached || fetch(e.request).catch(function(){
-        return caches.match("./index.html");
+    fetch(e.request).then(function(res){
+      if(res && res.ok){
+        var clone = res.clone();
+        caches.open(CACHE_NAME).then(function(cache){ cache.put(e.request, clone); });
+      }
+      return res;
+    }).catch(function(){
+      return caches.match(e.request).then(function(cached){
+        return cached || caches.match("./index.html");
       });
     })
   );

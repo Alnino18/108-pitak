@@ -1,25 +1,43 @@
 {
   "name": "PITAK 108 — Hisob Taxtasi",
   "short_name": "PITAK 108",
-  "description": "108 karta o'yini uchun professional hisob taxtasi",
+  "description": "108 (Pitak / Akopchila) karta o'yini uchun zamonaviy hisob taxtasi",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0a0a14",
-  "theme_color": "#0d0d1a",
+  "background_color": "#060b16",
+  "theme_color": "#0c1528",
   "orientation": "portrait",
   "lang": "uz",
   "icons": [
     {
+      "src": "icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/apple-touch-icon.png",
